@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗 7 месяцев вместе 💗</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffe6f0, #fff4fa);
+    font-family: 'Comic Sans MS', cursive;
+    color: #ff8fb1;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    margin-top: 60px;
+    font-size: 3em;
+    text-shadow: 0 0 15px #ffc9dc;
+    animation: fadeIn 2s ease;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin: 40px 20px;
+  }
+
+  .card {
+    background: rgba(255, 230, 240, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255, 170, 200, 0.5);
+    padding: 20px;
+    max-width: 400px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    animation: floatUp 1.5s ease forwards;
+  }
+
+  .card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255, 140, 180, 0.8);
+  }
+
+  img {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes floatUp {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  button {
+    background: #ffb6c1;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1em;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ffc0cb;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #ff9db5;
+    transform: scale(1.05);
+  }
+
+  footer {
+    margin: 40px 0 20px 0;
+    font-size: 1em;
+    color: #ff9db5;
+  }
+
+  /* плавающие сердечки */
+  .heart {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 6s ease-in infinite;
+    opacity: 0.7;
+    z-index: -1;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: pink;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -7px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 7px;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) rotate(45deg);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) rotate(45deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>💞 7 месяцев вместе 💞</h1>
+
+<div class="container">
+  <div class="card">
+    <p>
+любимая, спасибо тебе за эти чудесные семь месяцев.  
+каждый день рядом с тобой — как маленькое чудо,  
+полное тепла, улыбок и нежности.  
+давай держаться вместе до самого конца —  
+расти, мечтать и идти рядом,  
+быть единственными друг для друга, несмотря ни на что.  
+я люблю тебя — ты моё счастье, ульяночка💗
+    </p>
+  </div>
+
+  <div class="card"><img src="IMG_8852.jpeg" alt="photo1"></div>
+  <div class="card"><img src="IMG_8853.jpeg" alt="photo2"></div>
+  <div class="card"><img src="IMG_8854.jpeg" alt="photo3"></div>
+</div>
+
+<button id="musicBtn">🎵 включить нашу песню</button>
+
+<footer>с любовью 💞</footer>
+
+<script>
+  // сердечки
+  const colors = ['#ffb6c1','#ffc0cb','#ffd1dc','#ffe4ec'];
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.background = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.animationDuration = (4 + Math.random()*4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 400);
+
+  // музыка
+  const music = new Audio("futiledevices.mp3");
+  const btn = document.getElementById('musicBtn');
+  let playing = false;
+  btn.onclick = () => {
+    if (!playing) {
+      music.play();
+      btn.textContent = "⏸ остановить песню";
+    } else {
+      music.pause();
+      btn.textContent = "🎵 включить песню";
+    }
+    playing = !playing;
+  };
+</script>
+
+</body>
+</html>
